@@ -16,11 +16,19 @@ function switchMode(m) {
   document.getElementById('btn-list').classList.toggle('active', m === 'list');
 }
 
+// توحيد الأرقام العربية والفارسية إلى أرقام قياسية قبل البحث
+function normalizeDigits(value) {
+  return String(value ?? '')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0))
+    .replace(/\D/g, '');
+}
+
 // البحث برقم الهوية
 function searchById() {
-  const id = document.getElementById('nationalId').value.trim();
+  const id = normalizeDigits(document.getElementById('nationalId').value);
   // تحويل الأرقام لنصوص للمقارنة الآمنة
-  const s = students.find(x => String(x.national_id).trim() === id);
+  const s = students.find(x => normalizeDigits(x.national_id) === id);
   document.getElementById('resultId').innerHTML = s ? render(s) : '<div class="result">لم يتم العثور على بيانات</div>';
 }
 
@@ -100,16 +108,18 @@ function render(s) {
   }
 
   return `
-    <div class="result">
-      <strong>الاسم:</strong> ${s.name}<br>
-      <strong>الصف:</strong> ${s.grade} / ${s.class}<br>
-      <strong>اللجنة:</strong> ${s.committee}<br>
-      ${s.committee_location ? `<strong>مقر اللجنة:</strong> ${s.committee_location}<br>` : ''}
-      <strong>رقم الجلوس:</strong> ${s.seat}<br>
-      <strong>رقم الجلوس كاملاً:</strong> ${s.seat_full}<br>
-      <button class="view-my-schedule-btn" onclick="viewGradeSchedule('${s.grade}')" style="margin-top: 15px; width: 100%; padding: 12px; font-weight: bold; border-radius: 10px; border: 1.5px solid var(--accent-color); background: rgba(242, 140, 40, 0.1); color: var(--accent-hover); cursor: pointer; transition: all 0.25s; font-size: 14px;">
-        📅 عرض جدول اختبارات صفك
-      </button>
+    <div class="result student-card">
+      <div class="student-card-header">
+        <div><span class="card-eyebrow">بطاقة الطالب</span><div class="student-name">${s.name}</div></div>
+        <div class="verified-badge" aria-label="بيانات مؤكدة">✓</div>
+      </div>
+      <div class="student-info-grid">
+        <div class="info-item info-wide"><span class="info-label">الصف والفصل</span><span class="info-value">${s.grade} <b>/ ${s.class}</b></span></div>
+        <div class="info-item"><span class="info-label">رقم اللجنة</span><span class="info-value accent-value">${s.committee}</span></div>
+        ${s.committee_location ? `<div class="info-item"><span class="info-label">مقر اللجنة</span><span class="info-value">${s.committee_location}</span></div>` : ''}
+        <div class="seat-highlight"><span class="info-label">رقم الجلوس</span><span class="seat-number">${s.seat}</span><span class="seat-full">الرقم الكامل: ${s.seat_full}</span></div>
+      </div>
+      <button class="view-my-schedule-btn" onclick="viewGradeSchedule('${s.grade}')"><span>📅</span> عرض جدول اختبارات صفك <span class="button-arrow">←</span></button>
     </div>
   `;
 }
