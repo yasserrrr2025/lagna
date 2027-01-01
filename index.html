@@ -5,11 +5,31 @@
 <title>بوابة الاستعلام عن لجنة الطالب</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="assets/css/style.css?v=4.0">
+<link rel="stylesheet" href="assets/css/intro.css?v=2.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+
+<section class="intro" id="examIntro" aria-label="فيديو إرشادات الاختبارات" hidden>
+  <div class="intro-shell">
+    <div class="intro-copy">
+      <span class="intro-kicker">قبل أن تبدأ</span>
+      <h2>إرشادات ورقة الإجابة</h2>
+      <p>شاهد الإرشادات مرة واحدة، ثم سيفتح الموقع تلقائيًا بعد انتهاء المقطع.</p>
+    </div>
+    <div class="intro-player">
+      <video id="introVideo" playsinline muted preload="metadata" aria-label="فيديو إرشادات ورقة الإجابة"></video>
+      <button class="intro-play" id="introPlay" type="button" hidden>▶ تشغيل الفيديو</button>
+    </div>
+    <div class="intro-progress" aria-hidden="true"><span id="introProgress"></span></div>
+    <div class="intro-actions">
+      <button class="intro-sound" id="introSound" type="button">تشغيل الصوت</button>
+      <span class="intro-finish">المشاهدة مطلوبة عند أول دخول فقط</span>
+    </div>
+  </div>
+</section>
 
 <!-- الخلفية المضيئة التفاعلية -->
 <div class="glow-bg">
@@ -69,5 +89,6 @@
 </footer>
 
 <script src="assets/js/app.js?v=4.0"></script>
+<script src="assets/js/intro.js?v=2.0"></script>
 </body>
 </html>
