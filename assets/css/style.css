@@ -389,7 +389,13 @@ input:focus, select:focus {
 
 .seat-full { margin-right: auto; color: #d7e2e2; font-size: 12px; direction: ltr; }
 
-.view-my-schedule-btn {
+.student-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.view-my-schedule-btn, .view-map-btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -405,14 +411,31 @@ input:focus, select:focus {
     transition: all .25s ease;
 }
 
+.view-map-btn {
+    border-color: rgba(99, 223, 176, .55);
+    background: linear-gradient(135deg, rgba(99, 223, 176, .14), rgba(99, 223, 176, .05));
+    color: #8bf0c7;
+    text-decoration: none;
+}
+
+.view-map-btn:hover {
+    background: #63dfb0;
+    border-color: #63dfb0;
+    color: #08201d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(99, 223, 176, .2);
+}
+
 .button-arrow { font-size: 18px; transition: transform .25s ease; }
 .view-my-schedule-btn:hover .button-arrow { transform: translateX(-4px); }
+.view-map-btn:hover .button-arrow { transform: translate(2px, -2px); }
 
 @media (max-width: 560px) {
     .student-info-grid { grid-template-columns: 1fr; }
     .info-wide, .seat-highlight { grid-column: auto; }
     .seat-highlight { flex-wrap: wrap; }
     .seat-full { width: 100%; margin-right: 0; }
+    .student-actions { grid-template-columns: 1fr; }
 }
 
 /* زر مشاهدة الجدول الرئيسي */

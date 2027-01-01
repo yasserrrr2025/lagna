@@ -119,7 +119,10 @@ function render(s) {
         ${s.committee_location ? `<div class="info-item"><span class="info-label">مقر اللجنة</span><span class="info-value">${s.committee_location}</span></div>` : ''}
         <div class="seat-highlight"><span class="info-label">رقم الجلوس</span><span class="seat-number">${s.seat}</span><span class="seat-full">الرقم الكامل: ${s.seat_full}</span></div>
       </div>
-      <button class="view-my-schedule-btn" onclick="viewGradeSchedule('${s.grade}')"><span>📅</span> عرض جدول اختبارات صفك <span class="button-arrow">←</span></button>
+      <div class="student-actions">
+        <button class="view-my-schedule-btn" onclick="viewGradeSchedule('${s.grade}')"><span>📅</span> جدول اختبارات الصف <span class="button-arrow">←</span></button>
+        <a class="view-map-btn" href="committee-map.html?committee=${encodeURIComponent(s.committee)}"><span>🗺️</span> موقع اللجنة <span class="button-arrow">←</span></a>
+      </div>
     </div>
   `;
 }
