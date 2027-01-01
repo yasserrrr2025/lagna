@@ -104,6 +104,7 @@ function render(s) {
       <strong>الاسم:</strong> ${s.name}<br>
       <strong>الصف:</strong> ${s.grade} / ${s.class}<br>
       <strong>اللجنة:</strong> ${s.committee}<br>
+      ${s.committee_location ? `<strong>مقر اللجنة:</strong> ${s.committee_location}<br>` : ''}
       <strong>رقم الجلوس:</strong> ${s.seat}<br>
       <strong>رقم الجلوس كاملاً:</strong> ${s.seat_full}<br>
       <button class="view-my-schedule-btn" onclick="viewGradeSchedule('${s.grade}')" style="margin-top: 15px; width: 100%; padding: 12px; font-weight: bold; border-radius: 10px; border: 1.5px solid var(--accent-color); background: rgba(242, 140, 40, 0.1); color: var(--accent-hover); cursor: pointer; transition: all 0.25s; font-size: 14px;">
