@@ -1,51 +1,124 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>موقع لجنتك - ثانوية الفضيلة الأولى</title>
-<link rel="stylesheet" href="assets/css/style.css?v=9.0">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-body{min-height:100vh;background:#f3f7f7;color:#19373b;font-family:'Cairo',sans-serif}
-.map-page{max-width:900px;width:calc(100% - 32px);margin:24px auto 50px}
-.map-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
-.map-brand{display:flex;align-items:center;gap:14px}.map-brand img{width:90px;height:auto}.map-brand strong{display:block;font-size:17px;color:#0d5c63}.map-brand span{font-size:12px;color:#668085}
-.back-link{color:#0d5c63;text-decoration:none;background:#fff;border:1px solid #cbdcde;border-radius:11px;padding:8px 14px;font-weight:800;white-space:nowrap}
-.map-card{background:#fff;border:1px solid #dbe7e8;border-radius:22px;box-shadow:0 16px 45px #153e4120;overflow:hidden}
-.map-intro{padding:27px 30px 23px;border-bottom:1px solid #e4eded}.map-intro small{color:#0d7a80;font-weight:800}.map-intro h1{font-size:26px;line-height:1.35;margin:5px 0;color:#123e43}.map-intro p{font-size:13px;color:#657e83;margin:0}
-.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#e1ecec;border-bottom:1px solid #e1ecec}.fact{background:#f8fbfb;padding:18px 22px}.fact span{display:block;color:#627b7f;font-size:12px;font-weight:700}.fact strong{display:block;color:#173b3f;font-size:19px;margin-top:4px}.fact.selected{background:#0d5c63}.fact.selected span{color:#a9dcdd}.fact.selected strong{color:#fff}
-.plan-section{padding:24px 30px 30px}.plan-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.plan-title h2{margin:0;font-size:17px;color:#173b3f}.legend{font-size:12px;color:#61797d;display:flex;align-items:center;gap:7px}.legend:before{content:'';width:13px;height:13px;background:#f28c28;border-radius:4px}
-.plan-viewport{overflow-x:auto;background:#f7faf9;border:1px solid #dce8e7;border-radius:18px;padding:12px}.plan-svg{display:block;width:100%;min-width:620px;height:auto}
-.plan-note{margin:13px 0 0;color:#60787c;font-size:12px;line-height:1.7}.map-error{margin:24px;padding:18px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px}
-footer{color:#789094;text-align:center;padding-bottom:25px;font-size:12px}
-@media(max-width:620px){.map-page{width:calc(100% - 20px);margin-top:14px}.map-top{align-items:flex-start}.map-brand img{width:64px}.map-brand strong{font-size:13px}.map-brand span{font-size:10px}.back-link{padding:7px 9px;font-size:11px}.map-intro{padding:20px}.map-intro h1{font-size:22px}.summary{grid-template-columns:1fr 1fr}.fact{padding:13px}.fact:last-child{grid-column:1/-1}.fact strong{font-size:16px}.plan-section{padding:18px}.plan-title{align-items:flex-start;flex-direction:column}}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>موقع لجنتك - ثانوية الفضيلة الأولى</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=9.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { min-height: 100vh; margin: 0; background: #eff5f4; color: #193b3e; font-family: Cairo, sans-serif; }
+    .page { width: min(920px, calc(100% - 32px)); margin: 28px auto 44px; }
+    .page > .top { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 22px; padding: 0; text-align: right; color: #193b3e; }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand img { width: 76px; height: auto; }
+    .brand strong, .brand span { display: block; }
+    .brand strong { color: #0b5d62; font-size: 17px; line-height: 1.5; }
+    .brand span { color: #667e80; font-size: 12px; }
+    .back { display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border: 1px solid #ccdddd; border-radius: 12px; background: #fff; color: #0b5d62; text-decoration: none; font-weight: 800; white-space: nowrap; }
+    .back:hover, .back:focus-visible { border-color: #0b7278; background: #f2fbfa; }
+    .card { overflow: hidden; border: 1px solid #dce8e7; border-radius: 24px; background: white; box-shadow: 0 18px 48px rgba(16, 67, 68, .1); }
+    .heading { padding: 28px 34px 24px; border-bottom: 1px solid #e6eeee; }
+    .eyebrow { color: #0b7778; font-size: 12px; font-weight: 800; }
+    h1 { margin: 4px 0 3px; color: #153e42; font-size: 27px; line-height: 1.4; }
+    .heading p { margin: 0; color: #647e80; font-size: 13px; }
+    .content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 34px; padding: 30px 34px 34px; align-items: start; }
+    .details { min-width: 0; }
+    .committee { padding: 22px 24px 24px; background: #0d6066; color: #fff; border-radius: 18px; }
+    .committee span { display: block; font-size: 12px; color: #bce1df; font-weight: 700; }
+    .committee strong { display: block; margin-top: 3px; font-size: 38px; line-height: 1.4; }
+    .detail-list { margin: 20px 0 0; border: 1px solid #e1ebea; border-radius: 17px; overflow: hidden; }
+    .detail-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 18px; background: #fbfdfd; }
+    .detail-row + .detail-row { border-top: 1px solid #e1ebea; }
+    .detail-row dt { color: #607a7e; font-size: 12px; font-weight: 700; }
+    .detail-row dd { margin: 0; text-align: left; color: #183e42; font-size: 17px; font-weight: 800; }
+    .guide { display: flex; gap: 11px; align-items: start; margin-top: 20px; padding: 15px 17px; border: 1px solid #f6ddbc; border-radius: 15px; background: #fff8ed; color: #745326; font-size: 12px; line-height: 1.9; }
+    .guide-mark { flex: none; width: 19px; height: 19px; margin-top: 3px; border: 3px solid #f28a20; border-radius: 5px; background: rgba(242, 138, 32, .13); }
+    .guide p { margin: 0; }
+    .map-panel { min-width: 0; }
+    .map-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .map-title h2 { margin: 0; color: #143f43; font-size: 18px; }
+    .map-title span { color: #6e8588; font-size: 11px; }
+    .map-frame { width: min(100%, 400px); margin-inline: auto; padding: 8px; background: #fff; border: 1px solid #e4e8e4; border-radius: 16px; box-shadow: 0 8px 28px rgba(25, 65, 65, .08); }
+    .map-image { position: relative; width: 100%; line-height: 0; border-radius: 10px; overflow: hidden; background: #fff0db; }
+    .map-image img { display: block; width: 100%; height: auto; }
+    .room-highlight { position: absolute; box-sizing: border-box; border: 4px solid #f28416; border-radius: 12px; background: rgba(255, 165, 48, .12); box-shadow: 0 0 0 3px #fff7, 0 3px 15px #a9572b33; pointer-events: none; }
+    .map-caption { margin: 12px 0 0; color: #708689; text-align: center; font-size: 11px; }
+    .error { margin: 30px 34px; padding: 18px; border: 1px solid #f4cfaa; border-radius: 13px; background: #fff8ed; color: #905017; }
+    footer { padding: 0 0 26px; text-align: center; color: #789092; font-size: 11px; }
+    @media (max-width: 680px) {
+      .page { width: min(520px, calc(100% - 20px)); margin-top: 15px; }
+      .top { align-items: flex-start; gap: 8px; }
+      .brand { gap: 7px; }
+      .brand img { width: 58px; }
+      .brand strong { font-size: 12px; }
+      .brand span { font-size: 10px; }
+      .back { padding: 7px 9px; font-size: 11px; }
+      .heading { padding: 20px 22px; }
+      h1 { font-size: 23px; }
+      .content { grid-template-columns: 1fr; gap: 24px; padding: 22px; }
+      .committee { padding: 15px 18px; }
+      .committee strong { font-size: 30px; }
+      .detail-list { margin-top: 13px; }
+      .guide { margin-top: 13px; }
+      .map-title { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
 <body>
-<main class="map-page">
- <div class="map-top"><div class="map-brand"><img src="assets/images/ministry-logo.png" alt="شعار وزارة التعليم"><div><strong>ثانوية الفضيلة الأولى</strong><span>لجان اختبارات الفصل الأول</span></div></div><a class="back-link" href="index.html">العودة للرئيسية ←</a></div>
- <div class="map-card"><div class="map-intro"><small>دليلك داخل المدرسة</small><h1>موقع لجنتك</h1><p>تعرف على دورك ومكان اللجنة في الكروكي.</p></div><div id="map-content"></div></div>
-</main>
-<footer>© ثانوية الفضيلة الأولى 2026</footer>
-<script>
-const places={1:'فصل دراسي 7',2:'فصل دراسي 13',3:'فصل دراسي 12',4:'فصل دراسي 11',5:'فصل دراسي 10',6:'فصل دراسي 9',7:'فصل دراسي 5',8:'فصل دراسي 14',9:'فصل دراسي 15',10:'فصل دراسي 16',11:'فصل دراسي 18',12:'فصل دراسي 19',13:'فصل دراسي 20',14:'فصل دراسي 21',15:'فصل دراسي 22',16:'فصل دراسي 23',17:'فصل دراسي 25',18:'فصل دراسي 26'};
-const floors={
-  1:{name:'الدور الأول',rooms:[[2,270,24,158,76],[3,440,24,158,76],[4,668,110,126,94],[5,668,214,126,94],[6,668,318,126,94],[7,26,214,126,94],[1,270,430,158,76]],features:[['غرفة المعلمين',26,110,126,94],['الوكيل',440,430,158,76],['المصعد',610,430,90,76]]},
-  2:{name:'الدور الثاني',rooms:[[13,668,24,126,94],[12,668,146,126,94],[11,668,268,126,94],[8,26,146,126,94],[9,26,268,126,94],[10,26,390,126,94]],features:[['النشاط',270,430,158,76],['الوكيل',440,430,158,76],['المصعد',610,430,90,76]]},
-  3:{name:'الدور الثالث',rooms:[[19,668,24,126,94],[18,668,146,126,94],[17,668,268,126,94],[14,26,146,126,94],[15,26,268,126,94],[16,26,390,126,94]],features:[['غرفة المعلمين',270,430,158,76]]}
-};
-const arabic=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const raw=new URLSearchParams(location.search).get('committee'),number=Number(raw),target=document.getElementById('map-content');
-function room([id,x,y,w,h],active){
- const fill=active?'#fff1dc':'#fff',stroke=active?'#f28c28':'#a9c0c2',text=active?'#9a4c08':'#20484c';
- return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="${fill}" stroke="${stroke}" stroke-width="${active?4:2}"/><text x="${x+w/2}" y="${y+h/2+7}" text-anchor="middle" fill="${text}" font-size="${active?23:20}" font-weight="800">لجنة ${arabic(id)}</text></g>`;
-}
-function feature([label,x,y,w,h]){return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="11" fill="#e5eeee" stroke="#c5d8d8" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle" fill="#607f82" font-size="15" font-weight="700">${label}</text></g>`;}
-if(!raw||!Number.isInteger(number)||!places[number]){
- target.innerHTML='<p class="map-error">تعذر تحديد لجنة الطالب. افتح موقع اللجنة من بطاقة الطالب بعد البحث عن بياناته.</p>';
-}else{
- const floorNumber=number<=7?1:number<=13?2:3,floor=floors[floorNumber];
- const svg=`<svg class="plan-svg" viewBox="0 0 820 530" role="img" aria-label="مخطط ${floor.name} مع تمييز لجنة ${arabic(number)}"><rect x="172" y="118" width="476" height="294" rx="28" fill="#eaf2f1" stroke="#b8cdcd" stroke-width="2" stroke-dasharray="8 7"/><text x="410" y="265" text-anchor="middle" fill="#779a9c" font-size="25" font-weight="800">الممر الرئيسي</text><text x="410" y="296" text-anchor="middle" fill="#9bb4b5" font-size="14">اتجه إلى الغرفة المحددة بالبرتقالي</text><path d="M153 440 L153 515 M165 440 L165 515" stroke="#99b6b8" stroke-width="6"/><text x="159" y="430" text-anchor="middle" fill="#668b8d" font-size="13">الدرج</text>${floor.features.map(feature).join('')}${floor.rooms.map(r=>room(r,r[0]===number)).join('')}</svg>`;
- target.innerHTML=`<div class="summary"><div class="fact selected"><span>رقم اللجنة</span><strong>${arabic(number)}</strong></div><div class="fact"><span>مقر اللجنة</span><strong>${places[number]}</strong></div><div class="fact"><span>الدور</span><strong>${floor.name}</strong></div></div><section class="plan-section"><div class="plan-title"><h2>مخطط ${floor.name}</h2><span class="legend">لجنتك مميزة بالبرتقالي</span></div><div class="plan-viewport">${svg}</div><p class="plan-note">ترتيب اللجان والغرف مستند إلى الكروكي المرفق للمدرسة.</p></section>`;
-}
-</script></body></html>
+  <main class="page">
+    <div class="top">
+      <div class="brand"><img src="assets/images/ministry-logo.png" alt="شعار وزارة التعليم"><div><strong>ثانوية الفضيلة الأولى</strong><span>لجان اختبارات الفصل الأول</span></div></div>
+      <a class="back" href="index.html">العودة للرئيسية ←</a>
+    </div>
+    <article class="card">
+      <div class="heading"><span class="eyebrow">دليلك داخل المدرسة</span><h1>موقع لجنتك</h1><p>رقم اللجنة ومقرها مع تحديد موقعها على الكروكي الأصلي.</p></div>
+      <div id="map-content"></div>
+    </article>
+  </main>
+  <footer>© ثانوية الفضيلة الأولى 2026</footer>
+  <script>
+    const places = {1:'فصل دراسي 7',2:'فصل دراسي 13',3:'فصل دراسي 12',4:'فصل دراسي 11',5:'فصل دراسي 10',6:'فصل دراسي 9',7:'فصل دراسي 5',8:'فصل دراسي 14',9:'فصل دراسي 15',10:'فصل دراسي 16',11:'فصل دراسي 18',12:'فصل دراسي 19',13:'فصل دراسي 20',14:'فصل دراسي 21',15:'فصل دراسي 22',16:'فصل دراسي 23',17:'فصل دراسي 25',18:'فصل دراسي 26'};
+    // Each rectangle follows the corresponding numbered room in the source croquis.
+    const roomBounds = {
+      1:[18.4,79.1,23.4,11.7], 2:[34.5,4.3,23.2,11.3], 3:[58,4.3,23.5,11.3],
+      4:[81.6,4.3,16.7,21.8], 5:[81.6,26.1,16.7,21.6], 6:[81.6,47.7,16.7,21.5], 7:[1.7,47,16.7,21.7],
+      8:[1.7,25.1,16.7,21.8], 9:[1.7,46.9,16.7,21.8], 10:[1.7,68.7,16.7,21.8],
+      11:[81.6,46.9,16.7,21.8], 12:[81.6,25.1,16.7,21.8], 13:[81.6,4.3,16.7,21.8],
+      14:[1.7,25.1,16.7,21.8], 15:[1.7,46.9,16.7,21.8], 16:[1.7,68.7,16.7,21.8],
+      17:[81.6,68.7,16.7,21.8], 18:[81.6,46.9,16.7,21.8]
+    };
+    const arabic = value => String(value).replace(/\d/g, digit => '٠١٢٣٤٥٦٧٨٩'[digit]);
+    const raw = new URLSearchParams(location.search).get('committee');
+    const normalized = raw && raw.replace(/[٠-٩]/g, digit => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit)).replace(/[۰-۹]/g, digit => '۰۱۲۳۴۵۶۷۸۹'.indexOf(digit));
+    const number = normalized && /^\d+$/.test(normalized) ? Number(normalized) : NaN;
+    const target = document.getElementById('map-content');
+    if (!places[number] || !roomBounds[number]) {
+      target.innerHTML = '<p class="error">تعذر تحديد لجنة الطالب. افتح موقع اللجنة من بطاقة الطالب بعد البحث عن بياناته.</p>';
+    } else {
+      const floorNumber = number <= 7 ? 1 : number <= 13 ? 2 : 3;
+      const floorName = ['','الدور الأول','الدور الثاني','الدور الثالث'][floorNumber];
+      const [x,y,width,height] = roomBounds[number];
+      const highlight = `left:${x}%;top:${y}%;width:${width}%;height:${height}%`;
+      target.innerHTML = `
+        <div class="content">
+          <section class="details" aria-label="بيانات اللجنة">
+            <div class="committee"><span>رقم لجنتك</span><strong>${arabic(number)}</strong></div>
+            <dl class="detail-list">
+              <div class="detail-row"><dt>مقر اللجنة</dt><dd>${places[number]}</dd></div>
+              <div class="detail-row"><dt>الدور</dt><dd>${floorName}</dd></div>
+            </dl>
+            <div class="guide"><span class="guide-mark" aria-hidden="true"></span><p>الإطار البرتقالي يحدد لجنتك على كروكي ${floorName}.</p></div>
+          </section>
+          <section class="map-panel" aria-label="كروكي ${floorName}">
+            <div class="map-title"><h2>كروكي ${floorName}</h2><span>المدخل والمرافق كما في المخطط</span></div>
+            <div class="map-frame"><div class="map-image"><img src="assets/images/floor-${floorNumber}.png" alt="الكروكي الأصلي لـ${floorName}" width="1688" height="2110"><span class="room-highlight" style="${highlight}" aria-hidden="true"></span></div></div>
+            <p class="map-caption">المخطط الأصلي للمدرسة · اللجنة محددة بالبرتقالي</p>
+          </section>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
