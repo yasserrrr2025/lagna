@@ -1,19 +1,39 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>موقع لجنتك - ثانوية الفضيلة الأولى</title>
-<link rel="stylesheet" href="assets/css/style.css?v=7.0">
+<link rel="stylesheet" href="assets/css/style.css?v=8.0">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{min-height:100vh;background:#070f11;color:#f8fafc;font-family:'Cairo',sans-serif}.map-shell{width:92%;max-width:980px;margin:0 auto 50px}.map-card{background:#fff;color:#0f172a;border-radius:26px;padding:28px;box-shadow:0 22px 55px rgba(0,0,0,.28)}.back-home-btn{display:inline-flex;padding:10px 18px;border-radius:12px;background:#f1f5f9;border:1px solid #cbd5e1;color:#0d5c63;text-decoration:none;font-weight:800}.map-heading{text-align:center;margin:24px 0}.map-heading h2{margin:0;color:#0d5c63;font-size:25px}.map-heading p{margin:7px 0 0;color:#64748b;font-size:13px}.selected-room{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,#0d5c63,#167a82);color:#fff;margin-bottom:22px}.selected-room .label{color:#b9e9e4;font-size:12px;font-weight:700}.selected-room .room-name{font-size:23px;font-weight:800}.selected-room .committee-number{display:grid;place-items:center;width:62px;height:62px;border-radius:18px;background:#f28c28;color:#fff;font-size:28px;font-weight:800}.floor-plan{position:relative;min-height:470px;padding:20px;border-radius:20px;background:#f8fafc;border:1px solid #dbe5e7;overflow:hidden}.floor-plan:before{content:'الممر الرئيسي';position:absolute;inset:92px 30px 90px;background:#e8f0f1;border:2px dashed #b8cccf;border-radius:22px;display:grid;place-items:center;color:#7c989b;font-size:13px;font-weight:800}.room{position:absolute;z-index:1;display:grid;place-items:center;min-width:82px;min-height:56px;padding:8px 10px;border:2px solid #c9d7d9;border-radius:13px;background:#fff;color:#0f172a;font-size:13px;font-weight:800;box-shadow:0 5px 12px rgba(15,23,42,.06)}.room.active{transform:translateY(-4px) scale(1.08);border-color:#f28c28;background:#fff7ed;color:#b45309;box-shadow:0 10px 24px rgba(242,140,40,.35);outline:4px solid rgba(242,140,40,.16)}.room.r1{bottom:28px;right:38%}.room.r2{top:26px;right:31%}.room.r3{top:26px;right:8%}.room.r4{top:122px;right:8%}.room.r5{top:218px;right:8%}.room.r6{top:314px;right:8%}.room.r7{bottom:28px;left:7%}.room.r8{bottom:28px;left:28%}.room.r9{top:26px;left:8%}.room.r10{top:122px;left:8%}.room.r11{top:218px;left:8%}.room.r12{top:314px;left:8%}.room.r13{bottom:28px;left:50%}.room.r14{top:26px;left:30%}.room.r15{top:122px;left:30%}.room.r16{top:218px;left:30%}.room.r17{top:314px;left:30%}.room.r18{top:314px;left:50%}.map-note{margin-top:16px;padding:13px 16px;border-radius:13px;background:#f0fdfa;border:1px solid #b7e4dc;color:#0f766e;font-size:13px;font-weight:700}@media(max-width:560px){.selected-room{align-items:flex-start;flex-direction:column;position:relative;padding-left:100px}.selected-room .committee-number{position:absolute;left:20px;top:18px}.floor-plan{min-height:500px}.room{min-width:62px;font-size:11px}.room.r1,.room.r13,.room.r18{bottom:24px}.room.r2,.room.r3,.room.r9,.room.r14{top:22px}.room.r4,.room.r10,.room.r15{top:145px}.room.r5,.room.r11,.room.r16{top:268px}.room.r6,.room.r12,.room.r17{top:391px}}
-</style>
-</head>
+body{min-height:100vh;background:#070f11;color:#f8fafc;font-family:'Cairo',sans-serif}
+.map-shell{width:min(94%,900px);margin:0 auto 48px}.map-card{background:#fff;color:#13292d;padding:clamp(18px,4vw,32px);border-radius:24px;box-shadow:0 20px 50px #0005}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:#0d5c63;background:#edf4f5;padding:9px 15px;border:1px solid #cbdcde;border-radius:12px;text-decoration:none;font-weight:800}
+.map-heading{margin:24px 0 20px;text-align:center}.map-heading h2{color:#0d5c63;font-size:clamp(20px,4vw,28px);margin:0}.map-heading p{color:#526b73;font-size:13px;margin:7px 0 0}
+.location-summary{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:17px;color:#fff;background:linear-gradient(115deg,#0d5c63,#167a82)}
+.committee-badge{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:15px;background:#f28c28;font-size:27px;font-weight:800}
+.location-summary small{display:block;color:#c1e6e5;font-weight:700}.location-summary strong{display:block;font-size:clamp(19px,4vw,25px);line-height:1.5}
+.floor-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 10px;color:#0d5c63;font-weight:800}.floor-heading span{color:#667b80;font-size:12px;font-weight:700}
+.plan-frame{position:relative;width:min(100%,670px);margin:auto;border:1px solid #d9e4e5;border-radius:16px;overflow:hidden;background:#fff1dc}.plan-frame img{display:block;width:100%;height:auto}
+.location-marker{position:absolute;width:clamp(28px,7vw,50px);height:clamp(28px,7vw,50px);border:4px solid #ed6d17;border-radius:50%;background:#ff9b192e;box-shadow:0 0 0 7px #ed6d1744,0 0 18px #ed6d17;transform:translate(-50%,-50%);pointer-events:none}
+.map-note{margin:15px 0 0;color:#274b4d;background:#e9f7f4;border:1px solid #b4ded6;padding:11px 14px;border-radius:12px;font-size:13px;font-weight:700}
+.map-error{color:#9a3412;background:#fff7ed;border:1px solid #fed7aa;padding:18px;border-radius:12px}
+</style></head>
 <body>
 <header class="top"><img src="assets/images/ministry-logo.png" class="logo" alt="شعار وزارة التعليم"><div class="header-text"><h1>موقع لجنتك</h1><p>ثانوية الفضيلة الأولى</p></div></header>
-<main class="map-shell"><div class="map-card"><a href="index.html" class="back-home-btn">⬅ العودة لبطاقة الطالب</a><div class="map-heading"><h2>موقع لجنة الطالب</h2><p>تم تحديد موقع لجنتك تلقائيًا من بيانات الطالب</p></div><section class="selected-room"><div><div class="label">مقر لجنتك</div><div id="room-name" class="room-name"></div></div><div id="committee-number" class="committee-number"></div></section><div class="floor-plan" id="floor-plan"></div><div class="map-note">📍 المربع البرتقالي يوضح لجنة الطالب المحددة داخل المخطط.</div></div></main><footer>جميع الحقوق محفوظة © ثانوية الفضيلة الأولى 2026</footer>
+<main class="map-shell"><div class="map-card"><a href="index.html" class="back-link">← العودة للرئيسية</a><div class="map-heading"><h2>موقع لجنة الطالب</h2><p>رقم اللجنة ومقرها حسب بيانات الطالب</p></div><div id="map-content"></div></div></main>
+<footer>جميع الحقوق محفوظة © ثانوية الفضيلة الأولى 2026</footer>
 <script>
-const locations={'1':'فصل دراسي 7','2':'فصل دراسي 13','3':'فصل دراسي 12','4':'فصل دراسي 11','5':'فصل دراسي 10','6':'فصل دراسي 9','7':'فصل دراسي 5','8':'فصل دراسي 14','9':'فصل دراسي 15','10':'فصل دراسي 16','11':'فصل دراسي 18','12':'فصل دراسي 19','13':'فصل دراسي 20','14':'فصل دراسي 21','15':'فصل دراسي 22','16':'فصل دراسي 23','17':'فصل دراسي 25','18':'فصل دراسي 26'};
-const arabic=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const committee=new URLSearchParams(location.search).get('committee');const valid=locations[committee]?committee:'1';document.getElementById('room-name').textContent=locations[valid];document.getElementById('committee-number').textContent=arabic(valid);const plan=document.getElementById('floor-plan');for(let i=1;i<=18;i++){const room=document.createElement('div');room.className='room r'+i+(String(i)===String(valid)?' active':'');room.textContent='لجنة '+arabic(i);plan.appendChild(room)}
+const locations={1:'فصل دراسي 7',2:'فصل دراسي 13',3:'فصل دراسي 12',4:'فصل دراسي 11',5:'فصل دراسي 10',6:'فصل دراسي 9',7:'فصل دراسي 5',8:'فصل دراسي 14',9:'فصل دراسي 15',10:'فصل دراسي 16',11:'فصل دراسي 18',12:'فصل دراسي 19',13:'فصل دراسي 20',14:'فصل دراسي 21',15:'فصل دراسي 22',16:'فصل دراسي 23',17:'فصل دراسي 25',18:'فصل دراسي 26'};
+// نسب موضع رقم كل لجنة في صفحات الكروكي المرفق.
+const positions={1:[1,30,84],2:[1,46,11],3:[1,69,11],4:[1,89,18],5:[1,89,39],6:[1,89,62],7:[1,10,62],8:[2,10,39],9:[2,10,62],10:[2,10,85],11:[2,89,62],12:[2,89,39],13:[2,89,12],14:[3,10,39],15:[3,10,62],16:[3,10,85],17:[3,89,85],18:[3,89,62]};
+const numeral=value=>String(value).replace(/\d/g,digit=>'٠١٢٣٤٥٦٧٨٩'[digit]);
+const raw=new URLSearchParams(location.search).get('committee'),committee=Number(raw),content=document.getElementById('map-content');
+if(!raw||!Number.isInteger(committee)||!locations[committee]){
+  content.innerHTML='<p class="map-error">تعذر تحديد لجنة الطالب. ارجع إلى بطاقة الطالب وافتح موقع اللجنة منها.</p>';
+}else{
+  const [floor,x,y]=positions[committee],floorName=['','الدور الأول','الدور الثاني','الدور الثالث'][floor];
+  content.innerHTML=`<section class="location-summary"><span class="committee-badge" aria-label="اللجنة ${committee}">${numeral(committee)}</span><div><small>مقر لجنتك</small><strong>${locations[committee]}</strong></div></section><div class="floor-heading"><div>خريطة ${floorName}</div><span>الكروكي المرفق للمدرسة</span></div><div class="plan-frame"><img src="assets/images/floor-${floor}.png" alt="كروكي ${floorName} يوضح مواقع اللجان"><span class="location-marker" style="left:${x}%;top:${y}%" aria-hidden="true"></span></div><p class="map-note">الدائرة البرتقالية تحدد موضع لجنة ${numeral(committee)} على الكروكي.</p>`;
+}
 </script></body></html>
